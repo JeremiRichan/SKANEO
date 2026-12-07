@@ -7,7 +7,7 @@ import javax.xml.parsers.DocumentBuilderFactory;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 
-public class DatabaseConnection {
+public class ConnexionDB {
 
     private static final String CONFIG_PATH = "database.xml";
 
