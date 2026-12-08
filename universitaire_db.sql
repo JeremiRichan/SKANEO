@@ -122,7 +122,7 @@ CREATE TABLE presences (
 DO $$
 BEGIN
     IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'gracia') THEN
-        CREATE ROLE gracia WITH LOGIN PASSWORD 'ton_mot_de_passe_securise';
+        CREATE ROLE gracia WITH LOGIN PASSWORD '@12345678';
     END IF;
 END
 $$;
