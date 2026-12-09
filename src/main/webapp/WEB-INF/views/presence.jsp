@@ -1,12 +1,23 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%!
+    private String versionner(jakarta.servlet.ServletContext contexte, String chemin) throws java.io.IOException {
+        java.net.URL fichier = contexte.getResource(chemin);
+        return fichier == null ? chemin : chemin + "?v=" + fichier.openConnection().getLastModified();
+    }
+%>
+<%
+    response.setHeader("Cache-Control", "no-cache");
+    String base = request.getContextPath();
+%>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SKANEO - Présence des élèves</title>
-    <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/css/presence.css">
-    <script src="<%= request.getContextPath() %>/assets/js/presence.js" defer></script>
+    <link rel="stylesheet" href="<%= base + versionner(application, "/assets/css/presence.css") %>">
+    <script src="<%= base + versionner(application, "/assets/vendor/jsQR.js") %>" defer></script>
+    <script type="module" src="<%= base + versionner(application, "/assets/js/presence.js") %>"></script>
 </head>
 <body>
     <header>
@@ -31,6 +42,7 @@
                 <h2 id="camera-titre">Caméra</h2>
                 <div class="apercu">
                     <video id="camera-video" autoplay muted playsinline aria-label="Aperçu de la caméra" hidden></video>
+                    <canvas id="cadre-qr" class="cadre-qr" aria-hidden="true" hidden></canvas>
                     <p id="camera-attente">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                             <path d="m14.5 4 1.5 3h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4l1.5-3Z" />
@@ -39,35 +51,38 @@
                         <span>Caméra désactivée</span>
                     </p>
                 </div>
-                <button id="camera-bouton" class="bouton-principal" type="button" aria-pressed="false">Activer la caméra</button>
+                <button id="camera-bouton" class="bouton-principal" type="button" aria-pressed="false"
+                        data-extracteur="<%= base + versionner(application, "/assets/js/extraction-badge.js") %>">Activer la caméra</button>
                 <p id="camera-message" class="message" role="status">Activez la caméra pour afficher l’aperçu.</p>
             </section>
 
             <section class="informations" aria-labelledby="presence-titre">
-                <h2 id="presence-titre">Informations de présence</h2>
-                <!-- Ces champs seront renseignés lors du branchement du scan des badges. -->
-                <dl>
-                    <div>
-                        <dt>Nom</dt>
-                        <dd id="eleve-nom">—</dd>
-                    </div>
-                    <div>
-                        <dt>Prénom</dt>
-                        <dd id="eleve-prenom">—</dd>
-                    </div>
-                    <div>
-                        <dt>N° d’inscription</dt>
-                        <dd id="eleve-numero">—</dd>
-                    </div>
-                    <div>
-                        <dt>Niveau</dt>
-                        <dd id="eleve-niveau">—</dd>
-                    </div>
-                    <div>
-                        <dt>Présence</dt>
-                        <dd id="presence-statut">En attente d’un badge</dd>
-                    </div>
-                </dl>
+                <h2 id="presence-titre">Dernier badge lu</h2>
+                <div aria-live="polite" aria-atomic="true">
+                    <dl id="fiche-badge" hidden>
+                        <div>
+                            <dt id="libelle-nom">Nom</dt>
+                            <dd id="eleve-nom">—</dd>
+                        </div>
+                        <div id="champ-prenom">
+                            <dt>Prénom</dt>
+                            <dd id="eleve-prenom">—</dd>
+                        </div>
+                        <div>
+                            <dt>N° d’inscription</dt>
+                            <dd id="eleve-numero">—</dd>
+                        </div>
+                        <div>
+                            <dt>Niveau</dt>
+                            <dd id="eleve-niveau">—</dd>
+                        </div>
+                    </dl>
+                    <p id="presence-statut">En attente d’un badge</p>
+                </div>
+                <details id="lecture-qr" hidden>
+                    <summary>Contenu du dernier QR lu</summary>
+                    <pre id="contenu-qr"></pre>
+                </details>
             </section>
         </div>
     </main>

@@ -151,6 +151,10 @@ h1 {
     box-shadow: 0 4px 20px rgb(0 0 0 / 3%);
 }
 
+.informations {
+    align-self: start;
+}
+
 h2 {
     margin: 0 0 20px;
     font-size: 20px;
@@ -171,12 +175,18 @@ h2 {
     color: #a8afbd;
 }
 
-.apercu video {
+.apercu video,
+.apercu .cadre-qr {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: contain;
+}
+
+.apercu .cadre-qr {
+    z-index: 1;
+    pointer-events: none;
 }
 
 #camera-attente {
@@ -207,25 +217,23 @@ h2 {
 .message {
     margin: 12px 0 0;
     font-size: 14px;
+    overflow-wrap: anywhere;
 }
 
-dl {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    margin: 0;
+#fiche-badge {
+    margin: 0 0 16px;
 }
 
-dl > div {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    justify-content: center;
+#fiche-badge > div {
     padding: 10px 0;
     border-bottom: 1px solid var(--bordure);
 }
 
-dl > div:last-child {
+#fiche-badge > div:first-child {
+    padding-top: 0;
+}
+
+#fiche-badge > div:last-child {
     padding-bottom: 0;
     border-bottom: 0;
 }
@@ -242,8 +250,18 @@ dd {
     font-weight: bold;
 }
 
+#lecture-qr {
+    margin-top: 16px;
+}
+
+#contenu-qr {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
 #presence-statut {
-    align-self: flex-start;
+    display: inline-block;
+    margin: 0;
     padding: 8px 12px;
     border-radius: 8px;
     background: var(--surface-accent);
@@ -253,22 +271,39 @@ dd {
 
 @media (max-width: 800px) {
     main {
-        padding: 24px 20px;
+        padding: 20px clamp(8px, 2vw, 16px);
     }
 
     .contenu {
-        grid-template-columns: 1fr;
-        gap: 20px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: clamp(8px, 2vw, 16px);
     }
 
     .camera,
     .informations {
-        padding: 20px;
+        padding: clamp(8px, 2vw, 16px);
     }
 
     .apercu {
-        flex: auto;
+        flex: none;
         aspect-ratio: 4 / 3;
-        min-height: 220px;
+        min-height: 144px;
+    }
+
+    #camera-attente {
+        gap: 8px;
+        padding: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    h2,
+    dd {
+        font-size: 16px;
+    }
+
+    .bouton-principal {
+        padding-inline: 6px;
     }
 }
