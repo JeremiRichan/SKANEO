@@ -6,14 +6,14 @@ import java.util.Optional;
 
 import com.model.Matiere;
 
-/** Accès à la table matieres. */
+/* Accès à la table matieres. */
 public interface IMatiere
 {
     void inserer(Matiere matiere) throws SQLException;
 
     boolean modifier(Matiere matiere) throws SQLException;
 
-    /** Refusé tant que des notes utilisent la matière (ON DELETE RESTRICT). */
+    /* Refusé tant que des notes utilisent la matière (ON DELETE RESTRICT). */
     boolean supprimer(String codeMatiere) throws SQLException;
 
     Optional<Matiere> trouverParCode(String codeMatiere) throws SQLException;
