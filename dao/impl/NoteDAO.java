@@ -138,7 +138,6 @@ public class NoteDAO extends BaseDAO implements INote
         }
     }
 
-    // ---- outils internes ----
     private List<Note> lister(String sql, String... parametres) throws SQLException
     {
         List<Note> resultat = new ArrayList<>();

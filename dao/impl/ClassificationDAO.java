@@ -129,7 +129,6 @@ public class ClassificationDAO extends BaseDAO implements IClassification
         return resultat;
     }
 
-    // ---- outils internes ----
     private List<Classification> lister(String sql, String... parametres) throws SQLException
     {
         List<Classification> resultat = new ArrayList<>();
