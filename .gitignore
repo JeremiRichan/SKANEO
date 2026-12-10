@@ -1,2 +1,5 @@
 *.pdf
+!/Documentation_Module_Generation_QR_ExamQR.pdf
 /bin/
+/bin-test/
+/database.xml

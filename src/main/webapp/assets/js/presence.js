@@ -14,6 +14,9 @@ const eleveNiveau = document.getElementById("eleve-niveau");
 const presenceStatut = document.getElementById("presence-statut");
 const lectureQr = document.getElementById("lecture-qr");
 const contenuQr = document.getElementById("contenu-qr");
+const traiterCopie = document.getElementById("traiter-copie");
+const scanCopie = document.getElementById("scan-copie");
+const codeCopie = document.getElementById("code-copie");
 const imageAnalyse = document.createElement("canvas");
 const contexteAnalyse = imageAnalyse.getContext("2d", { willReadFrequently: true });
 const contexteCadre = cadreQr.getContext("2d");
@@ -29,6 +32,7 @@ let derniereAnalyse = 0;
 let derniereDetection = 0;
 let analyseDetaillee = false;
 let dernierContenu = null;
+let envoiEnCours = false;
 
 themeBouton.addEventListener("click", function () {
     const modeNuit = document.body.classList.toggle("mode-nuit");
@@ -76,7 +80,9 @@ function afficherLecture(contenu) {
         return;
     }
     const badge = extraireBadge?.(contenu);
-    const texteLisible = Boolean(contenu?.trim());
+    // Pour 32 octets en Base64url, les deux derniers bits d’encodage sont nuls.
+    const tokenCopie = typeof contenu === "string" && /^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$/.test(contenu);
+    const texteLisible = Boolean(contenu?.trim()) && !tokenCopie;
     libelleNom.textContent = badge?.nomComplet ? "Nom complet" : "Nom";
     eleveNom.textContent = badge?.nomComplet || badge?.nom || "—";
     champPrenom.hidden = Boolean(badge?.nomComplet);
@@ -84,7 +90,7 @@ function afficherLecture(contenu) {
     eleveNumero.textContent = badge?.numInscription || "—";
     eleveNiveau.textContent = badge?.niveau || "—";
     ficheBadge.hidden = !badge;
-    contenuQr.textContent = contenu ?? "";
+    contenuQr.textContent = texteLisible ? contenu : "";
     lectureQr.hidden = !texteLisible;
     lectureQr.open = texteLisible && !badge;
     if (contenu === null) {
@@ -93,6 +99,9 @@ function afficherLecture(contenu) {
         const identite = badge.nomComplet || [badge.prenom, badge.nom].filter(Boolean).join(" ");
         cameraMessage.textContent = "Badge lu : " + [identite, badge.numInscription, badge.niveau].filter(Boolean).join(" · ");
         presenceStatut.textContent = "Badge lu · présence non enregistrée";
+    } else if (tokenCopie) {
+        presenceStatut.textContent = "QR de copie reconnu";
+        cameraMessage.textContent = "QR de copie lu.";
     } else if (texteLisible) {
         presenceStatut.textContent = extraireBadge ? "Format de badge non reconnu" : "Module d’extraction indisponible";
         cameraMessage.textContent = "QR lu. Le texte décodé est affiché à droite.";
@@ -101,10 +110,16 @@ function afficherLecture(contenu) {
         cameraMessage.textContent = "QR lu, mais sans texte exploitable.";
     }
     dernierContenu = contenu;
+    if (traiterCopie.checked && !envoiEnCours && (badge || tokenCopie)) {
+        envoiEnCours = true;
+        codeCopie.value = badge ? badge.numInscription : contenu;
+        cameraMessage.textContent = badge ? "Recherche de l’épreuve du badge…" : "Vérification de la copie…";
+        scanCopie.requestSubmit();
+    }
 }
 
 function chercherCodeQr(temps) {
-    if (!fluxCamera) {
+    if (!fluxCamera || envoiEnCours) {
         animationAnalyse = null;
         return;
     }
@@ -160,6 +175,8 @@ function arreterCamera() {
     derniereAnalyse = 0;
     derniereDetection = 0;
     analyseDetaillee = false;
+    envoiEnCours = false;
+    codeCopie.value = "";
     cadreQr.hidden = true;
     cadreQr.width = 0;
     imageAnalyse.width = 0;

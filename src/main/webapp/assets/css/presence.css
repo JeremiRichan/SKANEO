@@ -254,6 +254,27 @@ dd {
     margin-top: 16px;
 }
 
+.option-copie, .saisie-badge {
+    margin-top: 16px;
+}
+
+.saisie-badge form {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.saisie-badge input:not([type="hidden"]) {
+    min-width: 0;
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--bordure);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--texte);
+    font: inherit;
+}
+
 #contenu-qr {
     white-space: pre-wrap;
     overflow-wrap: anywhere;

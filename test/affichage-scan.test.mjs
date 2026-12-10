@@ -13,6 +13,9 @@ test("la fiche suit les lectures sans être effacée entre deux images", async (
     });
     const vue = readFileSync(new URL("../src/main/webapp/WEB-INF/views/presence.jsp", import.meta.url), "utf8");
     const champs = Object.fromEntries(Array.from(vue.matchAll(/\bid="([\w-]+)"/g), ([, id]) => [id, element()]));
+    const envois = [];
+    champs["scan-copie"].requestSubmit = () => envois.push(champs["code-copie"].value);
+    champs["traiter-copie"].checked = false;
     Object.assign(champs["camera-video"], { videoWidth: 640, videoHeight: 480, readyState: 2, async play() {} });
     champs["cadre-qr"].hidden = true;
     const piste = { addEventListener() {}, stop() {} };
@@ -68,4 +71,22 @@ test("la fiche suit les lectures sans être effacée entre deux images", async (
     await champs["camera-bouton"].click();
     assert.equal(champs["contenu-qr"].textContent, "");
     assert.equal(champs["presence-statut"].textContent, "En attente d’un badge");
+    assert.deepEqual(envois, []);
+
+    champs["traiter-copie"].checked = true;
+    for (const [contenu, attendu] of [
+        ['{"nom":"Exemple","num_inscription":"UA008021FS2026L1"}', "UA008021FS2026L1"],
+        ["Aina Exemple|UA000042FS2026L2", "UA000042FS2026L2"],
+        ["00042", "00042"], ["A".repeat(43), "A".repeat(43)]
+    ]) {
+        await champs["camera-bouton"].click();
+        scanner("SKANEO-TEST", 200);
+        const avant = envois.length;
+        scanner(contenu, 400);
+        scanner(contenu, 600);
+        assert.equal(envois.length, avant + 1);
+        assert.equal(envois.at(-1), attendu);
+        if (attendu.length === 43) assert.equal(champs["contenu-qr"].textContent, "");
+        await champs["camera-bouton"].click();
+    }
 });

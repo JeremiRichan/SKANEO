@@ -6,7 +6,7 @@
     }
 %>
 <%
-    response.setHeader("Cache-Control", "no-cache");
+    response.setHeader("Cache-Control", "no-store");
     String base = request.getContextPath();
 %>
 <!DOCTYPE html>
@@ -35,7 +35,7 @@
 
     <main>
         <h1>Scan des badges</h1>
-        <p class="introduction">Accueil des élèves et suivi des présences à l’examen.</p>
+        <p class="introduction">Scannez le badge pour préparer la feuille d’examen, ou le QR d’une copie pour la vérifier.</p>
 
         <div class="contenu">
             <section class="camera" aria-labelledby="camera-titre">
@@ -54,6 +54,14 @@
                 <button id="camera-bouton" class="bouton-principal" type="button" aria-pressed="false"
                         data-extracteur="<%= base + versionner(application, "/assets/js/extraction-badge.js") %>">Activer la caméra</button>
                 <p id="camera-message" class="message" role="status">Activez la caméra pour afficher l’aperçu.</p>
+                <label class="option-copie"><input type="checkbox" id="traiter-copie" checked>
+                    Préparer ou vérifier la copie après le scan
+                </label>
+                <form id="scan-copie" method="post" action="<%= base %>/examqr/" hidden autocomplete="off">
+                    <input type="hidden" name="csrf" value="${csrf}">
+                    <input type="hidden" name="action" value="scanner">
+                    <input id="code-copie" type="hidden" name="code">
+                </form>
             </section>
 
             <section class="informations" aria-labelledby="presence-titre">
@@ -82,6 +90,28 @@
                 <details id="lecture-qr" hidden>
                     <summary>Contenu du dernier QR lu</summary>
                     <pre id="contenu-qr"></pre>
+                </details>
+                <details class="saisie-badge">
+                    <summary>Saisir un matricule sans caméra</summary>
+                    <form method="post" action="<%= base %>/examqr/" autocomplete="off">
+                        <input type="hidden" name="csrf" value="${csrf}">
+                        <input type="hidden" name="action" value="scanner-badge">
+                        <label for="matricule-manuel">N° d’inscription</label>
+                        <input id="matricule-manuel" name="badge" maxlength="20" required>
+                        <button type="submit">Préparer la feuille</button>
+                    </form>
+                </details>
+                <details class="saisie-badge">
+                    <summary>Retrouver une copie existante</summary>
+                    <form method="post" action="<%= base %>/examqr/" autocomplete="off">
+                        <input type="hidden" name="csrf" value="${csrf}">
+                        <input type="hidden" name="action" value="rechercher">
+                        <label for="recherche-matricule">N° d’inscription</label>
+                        <input id="recherche-matricule" name="matricule" maxlength="20" required>
+                        <label for="recherche-examen">N° de l’épreuve</label>
+                        <input id="recherche-examen" type="number" name="examen" min="1" required>
+                        <button type="submit">Retrouver la copie</button>
+                    </form>
                 </details>
             </section>
         </div>
