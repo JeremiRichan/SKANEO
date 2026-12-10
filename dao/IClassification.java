@@ -7,10 +7,10 @@ import java.util.Optional;
 import com.model.Classification;
 import com.model.EtudiantClassification;
 
-/** Accès à la table classifications. */
+/* Accès à la table classifications. */
 public interface IClassification
 {
-    /** Insère la ligne et renseigne l'identifiant généré dans l'objet. */
+    /* Insère la ligne et renseigne l'identifiant généré dans l'objet. */
     void inserer(Classification classification) throws SQLException;
 
     boolean modifier(Classification classification) throws SQLException;
@@ -25,6 +25,6 @@ public interface IClassification
 
     List<Classification> trouverTous() throws SQLException;
 
-    /** Jointure : chaque étudiant avec sa classification. */
+    /* Jointure : chaque étudiant avec sa classification. */
     List<EtudiantClassification> listerEtudiantsAvecClassification() throws SQLException;
 }
