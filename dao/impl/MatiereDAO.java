@@ -80,7 +80,6 @@ public class MatiereDAO extends BaseDAO implements IMatiere
         return lister(SELECT + " ORDER BY code_matiere");
     }
 
-    // ---- outils internes ----
     private List<Matiere> lister(String sql, String... parametres) throws SQLException
     {
         List<Matiere> resultat = new ArrayList<>();
