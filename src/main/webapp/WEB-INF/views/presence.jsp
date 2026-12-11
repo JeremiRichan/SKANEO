@@ -61,6 +61,10 @@
                     <input type="hidden" name="csrf" value="${csrf}">
                     <input type="hidden" name="action" value="scanner">
                     <input id="code-copie" type="hidden" name="code">
+                    <input type="hidden" name="nom">
+                    <input type="hidden" name="prenom">
+                    <input type="hidden" name="nomComplet">
+                    <input type="hidden" name="niveau">
                 </form>
             </section>
 
@@ -101,18 +105,7 @@
                         <button type="submit">Préparer la feuille</button>
                     </form>
                 </details>
-                <details class="saisie-badge">
-                    <summary>Retrouver une copie existante</summary>
-                    <form method="post" action="<%= base %>/examqr/" autocomplete="off">
-                        <input type="hidden" name="csrf" value="${csrf}">
-                        <input type="hidden" name="action" value="rechercher">
-                        <label for="recherche-matricule">N° d’inscription</label>
-                        <input id="recherche-matricule" name="matricule" maxlength="20" required>
-                        <label for="recherche-examen">N° de l’épreuve</label>
-                        <input id="recherche-examen" type="number" name="examen" min="1" required>
-                        <button type="submit">Retrouver la copie</button>
-                    </form>
-                </details>
+
             </section>
         </div>
     </main>

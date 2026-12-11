@@ -113,7 +113,10 @@ function afficherLecture(contenu) {
     if (traiterCopie.checked && !envoiEnCours && (badge || tokenCopie)) {
         envoiEnCours = true;
         codeCopie.value = badge ? badge.numInscription : contenu;
-        cameraMessage.textContent = badge ? "Recherche de l’épreuve du badge…" : "Vérification de la copie…";
+        for (const champ of ["nom", "prenom", "nomComplet", "niveau"]) {
+            scanCopie.elements.namedItem(champ).value = badge?.[champ] || "";
+        }
+        cameraMessage.textContent = badge ? "Génération de la feuille…" : "Vérification de la copie…";
         scanCopie.requestSubmit();
     }
 }

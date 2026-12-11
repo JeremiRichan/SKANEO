@@ -14,6 +14,10 @@ test("la fiche suit les lectures sans être effacée entre deux images", async (
     const vue = readFileSync(new URL("../src/main/webapp/WEB-INF/views/presence.jsp", import.meta.url), "utf8");
     const champs = Object.fromEntries(Array.from(vue.matchAll(/\bid="([\w-]+)"/g), ([, id]) => [id, element()]));
     const envois = [];
+    const identiteEnvoyee = {};
+    champs["scan-copie"].elements = {
+        namedItem: (nom) => identiteEnvoyee[nom] ??= {}
+    };
     champs["scan-copie"].requestSubmit = () => envois.push(champs["code-copie"].value);
     champs["traiter-copie"].checked = false;
     Object.assign(champs["camera-video"], { videoWidth: 640, videoHeight: 480, readyState: 2, async play() {} });
@@ -86,7 +90,15 @@ test("la fiche suit les lectures sans être effacée entre deux images", async (
         scanner(contenu, 600);
         assert.equal(envois.length, avant + 1);
         assert.equal(envois.at(-1), attendu);
-        if (attendu.length === 43) assert.equal(champs["contenu-qr"].textContent, "");
+        if (contenu.startsWith("{")) assert.equal(identiteEnvoyee.nom.value, "Exemple");
+        if (contenu.includes("|")) {
+            assert.equal(identiteEnvoyee.nomComplet.value, "Aina Exemple");
+            assert.equal(identiteEnvoyee.niveau.value, "L2");
+        }
+        if (attendu.length === 43) {
+            assert.equal(champs["contenu-qr"].textContent, "");
+            assert.equal(identiteEnvoyee.nomComplet.value, "");
+        }
         await champs["camera-bouton"].click();
     }
 });
