@@ -96,14 +96,25 @@
                     <pre id="contenu-qr"></pre>
                 </details>
                 <details class="saisie-badge">
-                    <summary>Saisir un matricule sans caméra</summary>
+                    <summary>Badge oublié ? Préparer la feuille manuellement</summary>
+                    <p>Saisissez le matricule de l’étudiant et ses informations pour générer sa feuille sans scanner de badge.</p>
                     <form method="post" action="<%= base %>/examqr/" autocomplete="off">
                         <input type="hidden" name="csrf" value="${csrf}">
                         <input type="hidden" name="action" value="scanner-badge">
                         <label for="matricule-manuel">N° d’inscription</label>
-                        <input id="matricule-manuel" name="badge" maxlength="20" required>
-                        <button type="submit">Préparer la feuille</button>
+                        <input id="matricule-manuel" name="badge" maxlength="20"
+                               pattern="[A-Za-z0-9][A-Za-z0-9/_\-]{0,19}"
+                               title="1 à 20 caractères : lettres, chiffres, /, _ ou -. Commencez par une lettre ou un chiffre."
+                               placeholder="Ex. UA008021FS2026L1" required>
+                        <label for="nom-manuel">Nom</label>
+                        <input id="nom-manuel" name="nom" maxlength="200" required>
+                        <label for="prenom-manuel">Prénom (facultatif)</label>
+                        <input id="prenom-manuel" name="prenom" maxlength="200">
+                        <label for="niveau-manuel">Niveau (facultatif)</label>
+                        <input id="niveau-manuel" name="niveau" maxlength="40" placeholder="Ex. L1">
+                        <button type="submit">Générer la feuille</button>
                     </form>
+                    <p>Les informations saisies ne sont pas vérifiées en base. La feuille reste disponible dans cette session du navigateur.</p>
                 </details>
 
             </section>
