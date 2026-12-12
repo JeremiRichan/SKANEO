@@ -86,7 +86,7 @@ DROP TABLE IF EXISTS edt CASCADE;
 CREATE TABLE edt (
     horaire VARCHAR(20) NOT NULL,
     code_matiere VARCHAR(20) NOT NULL,
-
+    date_matiere DATE NOT NULL,
     CONSTRAINT pk_edt PRIMARY KEY (horaire),
     CONSTRAINT fk_edt_matiere
         FOREIGN KEY (code_matiere)

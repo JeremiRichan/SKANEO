@@ -1,0 +1,23 @@
+﻿code_matiere;id_prof;nom_matiere;coefficient;type_matiere;niveau
+L1S1-ANA;Patrick;Mathématiques générales - Analyse (fonctions réelles, suites et séries);1.00;ET+ED;L1
+L1S1-LOG;Hanjarivo;Mathématiques générales - Logique et raisonnement mathématique;1.00;ET+ED;L1
+L1S1-ALG;Irrish;Mathématiques générales - Algèbre, calcul matriciel, fonctions à plusieurs variables;1.00;ET+ED;L1
+L1S1-COM;Anselme;Technique de communication;1.00;ET+ED;L1
+L1S1-PROG;Tahiry;Base de la programmation;1.00;ET+ED;L1
+L1S1-UNIX;Andry;Prise en main Unix/Linux;1.00;ET+ED;L1
+L1S1-PHY;Hery Zo;Physique;1.00;ET+ED;L1
+L1S2-ANA;Patrick;Mathématiques appliquées pour l'informatique - Analyse (suite S1);1.00;ET+ED;L1
+L1S2-ALG;Irrish;Mathématiques appliquées pour l'informatique - Algèbre (suite S1), géométrie;1.00;ET+ED;L1
+L1S2-PROB;Hanjarivo;Combinatoire et probabilité;1.00;ET+ED;L1
+L1S2-AUDIO;Zo;Communication audiovisuel;1.00;ET+ED;L1
+L1S2-C;Tahiry;Langage C;1.00;ET+ED;L1
+L1S2-LINUX;Andry;Linux et logiciels libres;1.00;ET+ED;L1
+L1S2-ELEC;Ravo;Électromécanique (Physique 2) - Électronique, électricité;1.00;ET+ED;L1
+L2S4-PROB;Hanjarivo;Probabilité et Statistique;1.00;;L2
+L2S4-POO;Tahiry;Programmation orientée objet;1.00;;L2
+L2S4-SYS;Andry;Réseaux, système et base de données - Système;1.00;;L2
+L2S4-RES;Haga;Réseaux, système et base de données - Réseau;1.00;;L2
+L2S4-BDD;Hasinarivo;Réseaux, système et base de données - Base de données;1.00;;L2
+L2S4-ARCH;Fenohery;Architecture des ordinateurs;1.00;;L2
+L2S4-ECO;Johanes;Economie management;1.00;;L2
+L2S4-WEB;Hasinarivo;Web et Multimedia;1.00;;L2
