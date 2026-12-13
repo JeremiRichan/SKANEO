@@ -1,0 +1,180 @@
+.examqr-repere,
+.examqr-modele {
+    display: none;
+}
+
+.examqr-consigne {
+    margin: 0 0 8px;
+    font-weight: bold;
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    header,
+    .hors-impression {
+        display: none !important;
+    }
+
+    html,
+    body,
+    main,
+    .examqr-grille {
+        display: block;
+        box-sizing: border-box;
+        width: 210mm;
+        max-width: none;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: white;
+        color: black;
+    }
+
+    .examqr-feuille {
+        container-type: normal;
+        position: relative;
+        box-sizing: border-box;
+        width: 210mm;
+        height: 297mm;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: white;
+        color: black;
+        overflow: hidden;
+        break-inside: avoid;
+    }
+
+    /*
+     * Carré noir de 10 × 10 mm.
+     * La bordure permet son impression même lorsque l'impression des arrière-plans est désactivée.
+     */
+    .examqr-repere {
+        display: block;
+        position: absolute;
+        box-sizing: border-box;
+        width: 10mm;
+        height: 10mm;
+        border: 5mm solid black;
+    }
+
+    .examqr-repere.hg {
+        left: 10mm;
+        top: 10mm;
+    }
+
+    .examqr-repere.hd {
+        left: 190mm;
+        top: 10mm;
+    }
+
+    .examqr-repere.bg {
+        left: 10mm;
+        top: 277mm;
+    }
+
+    .examqr-repere.bd {
+        left: 190mm;
+        top: 277mm;
+    }
+
+    .examqr-entete-feuille {
+        position: static;
+        display: block;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .examqr-entete-feuille > div {
+        position: absolute;
+        left: 30mm;
+        top: 25mm;
+    }
+
+    .examqr-entete-feuille h2 {
+        font-size: 6mm;
+    }
+
+    .examqr-entete-feuille p {
+        font-size: 4mm;
+        color: black;
+    }
+
+    /* Les 35 mm comprennent la marge blanche du QR. */
+    .examqr-entete-feuille img {
+        position: absolute;
+        left: 145mm;
+        top: 25mm;
+        width: 35mm;
+        height: 35mm;
+    }
+
+    .examqr-modele {
+        display: block;
+        position: absolute;
+        left: 30mm;
+        top: 70mm;
+        margin: 0;
+        font: 3mm Arial, sans-serif;
+    }
+
+    #notation-feuille {
+        position: absolute;
+        inset: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .examqr-consigne {
+        position: absolute;
+        left: 30mm;
+        top: 80mm;
+        margin: 0;
+        padding: 0;
+        font-size: 4mm;
+    }
+
+    .examqr-bareme {
+        position: absolute;
+        left: 30mm;
+        top: 90mm;
+        display: grid;
+        grid-template-columns: repeat(10, 15mm);
+        grid-template-rows: repeat(2, 15mm);
+        gap: 0;
+        width: 150mm;
+        height: 30mm;
+        margin: 0;
+        padding: 0;
+    }
+
+    .examqr-bareme label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: 15mm;
+        height: 15mm;
+        margin: 0;
+        padding: 0;
+        border: 0.3mm solid black;
+        background: white;
+        color: black;
+        font: normal 6.5mm/1 Arial, sans-serif;
+    }
+
+    /* Aucune case sélectionnée à l'écran ne doit marquer le papier. */
+    .examqr-bareme input {
+        display: none !important;
+    }
+}

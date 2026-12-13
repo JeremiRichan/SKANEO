@@ -8,6 +8,7 @@
     <title>Copie d’examen · ExamQR</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/presence.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/examqr.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/gabarit-copie-v1.css">
     <c:if test="${not empty qrPng}">
         <script src="${pageContext.request.contextPath}/assets/js/examqr.js" defer></script>
     </c:if>
@@ -37,29 +38,51 @@
                     <p>Les copies restent disponibles pendant cette session du navigateur.</p>
                 </section>
                 <c:if test="${not empty qrPng}">
-                    <section class="examqr-panneau examqr-feuille" aria-labelledby="feuille-titre">
-                        <div class="examqr-entete-feuille">
-                            <div>
-                                <h2 id="feuille-titre"><c:out value="Feuille d’examen" /></h2>
-                                <p><c:out value="${feuille.date()}" /></p>
-                            </div>
-                            <img src="${qrPng}" alt="QR Code de la copie" width="420" height="420">
-                        </div>
-                        <form id="notation-feuille" autocomplete="off">
-                            <fieldset>
-                                <legend>Note sur 20</legend>
-                                <div class="examqr-bareme">
-                                    <c:forEach var="note" begin="1" end="20">
-                                        <label>
-                                            ${note}
-                                            <input type="radio" name="note" value="${note}">
-                                        </label>
-                                    </c:forEach>
-                                </div>
-                            </fieldset>
-                            <button type="reset" class="examqr-effacer-note hors-impression">Effacer la note</button>
-                        </form>
-                    </section>
+                    <section class="examqr-panneau examqr-feuille" aria-labelledby="feuille-titre" data-gabarit="SKC-A4-v1">
+					
+					    <!-- Repères utilisés pour le futur redressement de la photo. -->
+					    <span class="examqr-repere hg" aria-hidden="true"></span>
+					    <span class="examqr-repere hd" aria-hidden="true"></span>
+					    <span class="examqr-repere bg" aria-hidden="true"></span>
+					    <span class="examqr-repere bd" aria-hidden="true"></span>
+					
+					    <div class="examqr-entete-feuille">
+					        <div>
+					            <h2 id="feuille-titre">Feuille d’examen</h2>
+					            <p><c:out value="${feuille.date()}" /></p>
+					        </div>
+					
+					        <img src="${qrPng}"
+					             alt="QR Code de la copie"
+					             width="420"
+					             height="420">
+					    </div>
+					
+					    <p class="examqr-modele">Modèle : SKC-A4-v1</p>
+					
+					    <form id="notation-feuille" autocomplete="off">
+					        <p id="consigne-note" class="examqr-consigne">
+					            Note sur 20 : entourer un seul nombre
+					        </p>
+					
+					        <div class="examqr-bareme"
+					             role="group"
+					             aria-labelledby="consigne-note">
+					
+					            <c:forEach var="note" begin="1" end="20">
+					                <label>
+					                    <span class="examqr-numero">${note}</span>
+					                    <input type="radio" name="note" value="${note}">
+					                </label>
+					            </c:forEach>
+					        </div>
+					
+					        <button type="reset"
+					                class="examqr-effacer-note hors-impression">
+					            Effacer la note
+					        </button>
+					    </form>
+					</section>
                 </c:if>
             </div>
             <div class="examqr-actions hors-impression">
