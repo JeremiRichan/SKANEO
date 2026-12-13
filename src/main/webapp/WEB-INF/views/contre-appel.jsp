@@ -8,6 +8,7 @@
     <title>SKANEO - Contre-appel des élèves</title>
     
     <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/css/contre-appel.css">
+    <script src="<%= request.getContextPath() %>/assets/vendor/jsQR.js" defer></script>
     <script src="<%= request.getContextPath() %>/assets/js/contre-appel.js" defer></script> 
 </head>
 <body>
