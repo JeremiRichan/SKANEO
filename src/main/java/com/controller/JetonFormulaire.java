@@ -7,11 +7,15 @@ public final class JetonFormulaire {
     static final String ATTRIBUT = "examqr.csrf";
     private static final TokenGenerator GENERATEUR = new TokenGenerator();
 
-    private JetonFormulaire() {
+    private JetonFormulaire() 
+    {
+
     }
 
-    public static String obtenir(HttpSession session) {
-        synchronized (session) {
+    public static String obtenir(HttpSession session) 
+    {
+        synchronized (session) 
+        {
             String jeton = (String) session.getAttribute(ATTRIBUT);
             if (jeton == null) {
                 jeton = GENERATEUR.generer();

@@ -124,6 +124,25 @@ Les tests de l’extraction et de l’affichage s’exécutent avec Node.js 22.2
    [le scanner ExamQR](http://localhost:8081/SKANEO/examqr/) dans Firefox. Utiliser HTTPS
    pour accéder au scanner depuis un autre poste.
 
+5. Charger les données de démonstration (emploi du temps réel + examens du jour). La base de
+   données n'est **pas versionnée** dans Git : chaque poste crée et remplit la sienne localement.
+   Les scripts ci-dessous chargent les CSV du dépôt (étudiants, matières, classifications,
+   emploi du temps `edt.csv`) et des présences de démonstration, puis inscrivent **tous** les
+   étudiants aux épreuves du jour pour que le scan d'un badge fonctionne avec n'importe quel
+   étudiant de la base.
+
+   ```sh
+   mysql -u administrateur -p --default-character-set=utf8mb4 universitaire_db < sql/mysql/demo-emploi-du-temps.sql
+   mysql -u administrateur -p --default-character-set=utf8mb4 universitaire_db < sql/mysql/demo-inscriptions-examens-tous.sql
+   ```
+
+   Ordre important : lancer `demo-emploi-du-temps.sql` d'abord, puis
+   `demo-inscriptions-examens-tous.sql` (le script d'emploi du temps réinitialise les tables
+   d'examen). Les inscriptions d'examen sont datées du jour (`CURRENT_DATE`) ; relancer
+   `demo-inscriptions-examens-tous.sql` si vous testez un autre jour. Ces données sont de
+   démonstration (aucun `notes.csv` n'est fourni). Test affichage temps réel après import :
+   `http://localhost:8081/SKANEO/affichage-temps-reel?horaire=14/12%2007h-09h`.
+
 ## Préparer et vérifier une feuille
 
 Pour préparer une session réelle, le gestionnaire crée l’épreuve pour une matière existante

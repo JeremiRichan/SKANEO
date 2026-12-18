@@ -49,6 +49,13 @@ public class CopieExamenService {
         return preparerCopie(numero, null);
     }
 
+    /**
+     * Point d'entrée principal :
+     * 1) on nettoie/valide le matricule,
+     * 2) on cherche les épreuves ouvertes pour cet étudiant aujourd'hui,
+     * 3) on choisit l'épreuve (ou on demande à l'opérateur de choisir),
+     * 4) on crée la copie si besoin, sinon on retrouve la copie existante.
+     */
     private Generation preparerCopie(String badge, Integer choix) throws SQLException, IOException, Refus {
         String numero = badge == null ? "" : badge.strip();
         if (!numero.matches("[A-Za-z0-9][A-Za-z0-9/_-]{0,19}")) {

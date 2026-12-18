@@ -3,9 +3,11 @@ package com.model;
 import java.time.LocalDateTime;
 
 public record CopieExamen(long id, String numInscription, String nom, String prenom, Examen examen,
-        Statut statut, int versionQr, LocalDateTime dateCreation, LocalDateTime dateImpression) {
+Statut statut, int versionQr, LocalDateTime dateCreation, LocalDateTime dateImpression) 
+{
 
-    public enum Statut {
+    public enum Statut 
+    {
         EN_ATTENTE_IMPRESSION("En attente d’impression"),
         IMPRIMEE("Imprimée"),
         RENDUE("Rendue"),
@@ -13,16 +15,19 @@ public record CopieExamen(long id, String numInscription, String nom, String pre
 
         private final String libelle;
 
-        Statut(String libelle) {
+        Statut(String libelle) 
+        {
             this.libelle = libelle;
         }
 
-        public String libelle() {
+        public String libelle() 
+        {
             return libelle;
         }
     }
 
-    public boolean impressionEnAttente() {
+    public boolean impressionEnAttente() 
+    {
         return statut == Statut.EN_ATTENTE_IMPRESSION;
     }
 

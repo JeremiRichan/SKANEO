@@ -97,7 +97,7 @@
                 </details>
                 <details class="saisie-badge">
                     <summary>Badge oublié ? Préparer la feuille manuellement</summary>
-                    <p>Saisissez le matricule de l’étudiant et ses informations pour générer sa feuille sans scanner de badge.</p>
+                    <p>Saisissez le matricule de l’étudiant. Le système vérifie l’inscription dans la base.</p>
                     <form method="post" action="<%= base %>/examqr/" autocomplete="off">
                         <input type="hidden" name="csrf" value="${csrf}">
                         <input type="hidden" name="action" value="scanner-badge">
@@ -106,15 +106,24 @@
                                pattern="[A-Za-z0-9][A-Za-z0-9/_\-]{0,19}"
                                title="1 à 20 caractères : lettres, chiffres, /, _ ou -. Commencez par une lettre ou un chiffre."
                                placeholder="Ex. UA008021FS2026L1" required>
-                        <label for="nom-manuel">Nom</label>
-                        <input id="nom-manuel" name="nom" maxlength="200" required>
-                        <label for="prenom-manuel">Prénom (facultatif)</label>
-                        <input id="prenom-manuel" name="prenom" maxlength="200">
-                        <label for="niveau-manuel">Niveau (facultatif)</label>
-                        <input id="niveau-manuel" name="niveau" maxlength="40" placeholder="Ex. L1">
-                        <button type="submit">Générer la feuille</button>
+                        <button type="submit">Préparer la feuille</button>
                     </form>
-                    <p>Les informations saisies ne sont pas vérifiées en base. La feuille reste disponible dans cette session du navigateur.</p>
+                </details>
+
+                <details class="saisie-badge">
+                    <summary>Retrouver une copie existante</summary>
+                    <p>Pour une feuille perdue, saisissez le matricule et le numéro de l’épreuve.</p>
+                    <form method="post" action="<%= base %>/examqr/" autocomplete="off">
+                        <input type="hidden" name="csrf" value="${csrf}">
+                        <input type="hidden" name="action" value="rechercher">
+                        <label for="matricule-recherche">N° d’inscription</label>
+                        <input id="matricule-recherche" name="badge" maxlength="20"
+                               pattern="[A-Za-z0-9][A-Za-z0-9/_\-]{0,19}"
+                               placeholder="Ex. UA008021FS2026L1" required>
+                        <label for="examen-recherche">N° de l’épreuve (id)</label>
+                        <input id="examen-recherche" name="examenId" type="number" min="1" required>
+                        <button type="submit">Retrouver la copie</button>
+                    </form>
                 </details>
 
             </section>
